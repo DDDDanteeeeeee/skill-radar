@@ -2,7 +2,7 @@
 
 **Stop collecting random agent skills. Install the ones that fit your real work.**
 
-Skill Radar is an agent skill that recommends which Codex, Claude, or agent skills you should install, selectively install, record, defer, pass, or reject.
+Skill Radar is an agent skill that recommends which Codex, Claude, or agent skills you should install, selectively install, independently distill, record, defer, pass, or reject.
 
 It does not rank repositories by stars. It first asks: what does this user or project actually need?
 
@@ -15,6 +15,7 @@ Skill Radar is a decision layer:
 - It infers your real user/project demand.
 - It checks overlap with what you already have.
 - It distinguishes true skills from MCP servers, tools, templates, role packs, and workflow ideas.
+- It separates "install this package" from "extract this useful capability."
 - It explains permission, runtime, and data risk before installation.
 - It produces a record you can keep in a team or personal skill library.
 
@@ -28,6 +29,7 @@ Use Skill Radar when you ask:
 - "I found a skillpack. Which parts should I install?"
 - "Do I already have this capability?"
 - "Recommend a skill stack based on my project."
+- "This is not a Skill. Is there useful logic we should distill into our own capability?"
 
 It also works for mixed candidate lists: one true skill, one skillpack, one MCP server, one tool, and one template resource.
 
@@ -37,6 +39,7 @@ It also works for mixed candidate lists: one true skill, one skillpack, one MCP 
 | --- | --- |
 | `install-now` | Strong fit, clear near-term use, acceptable risk. |
 | `install-selective` | Useful package, but install only specific modules. |
+| `distill-selective` | Do not install the package as-is; independently implement named high-value capabilities. |
 | `record-only` | Useful reference or future component, not something to install now. |
 | `defer` | Plausible value, but missing real use case, runtime, credentials, or validation. |
 | `pass` | Existing capabilities already cover it or the value is too small. |
@@ -94,6 +97,8 @@ See [privacy-permission-model.md](references/privacy-permission-model.md).
 See [public-demo-pack.md](examples/public-demo-pack.md) for a private-data-free demo with mock candidates and expected decisions.
 
 ## Preflight
+
+Before building a release artifact, run the post-feature complexity contraction gate described in [packaging-preflight.md](references/packaging-preflight.md). Use Ponytail when available, or perform the same YAGNI / stdlib / native-first review manually.
 
 Run:
 

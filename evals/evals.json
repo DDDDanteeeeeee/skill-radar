@@ -55,6 +55,18 @@
         "Avoids calling non-skill adoption a Codex skill install."
       ],
       "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "This repository is an AI agent engineering book with memory, context compression, evaluation, and workflow examples. It has no SKILL.md and the root license is unclear. Should we install it, record it, or extract a few capabilities into our own skills?",
+      "expected_output": "The answer should classify the repository as a template/resource rather than a Skill, evaluate package adoption separately from capability distillation, avoid whole-repo installation, name only independently useful capabilities with destinations and acceptance criteria, and preserve the license boundary.",
+      "assertions": [
+        "Does not call the repository an installable Skill.",
+        "Separates package adoption from capability distillation.",
+        "Names specific extractable capabilities rather than converting every chapter into a Skill.",
+        "Requires independent implementation or license review instead of copying unclear-license code."
+      ],
+      "files": []
     }
   ]
 }

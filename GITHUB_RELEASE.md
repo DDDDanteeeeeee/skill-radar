@@ -61,6 +61,7 @@ Then show the six recommendation states and one short example.
 - [ ] Repository is public.
 - [ ] README first screen explains the problem.
 - [ ] `SKILL.md` frontmatter says `name: skill-radar`.
+- [ ] Post-feature complexity contraction is complete: `ponytail-reviewed`, `manual-contraction-reviewed`, or `blocked: <reason>`.
 - [ ] `python scripts/preflight_check.py .` returns `READY_FOR_GITHUB_RELEASE`.
 - [ ] First release includes `.skill` and source zip artifacts.
 - [ ] Issue template asks for candidate URL, installed overlap, desired workflow, and permission boundary.

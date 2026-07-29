@@ -80,6 +80,21 @@ def check_evals(root: Path) -> list[str]:
     return errors
 
 
+def check_release_gate(root: Path) -> list[str]:
+    errors: list[str] = []
+    required_phrases = {
+        "SKILL.md": ["Release And Packaging Gate", "ponytail-review", "preflight validation"],
+        "references/packaging-preflight.md": ["Complexity Contraction Gate", "ponytail-reviewed"],
+        "GITHUB_RELEASE.md": ["Post-feature complexity contraction"],
+    }
+    for rel, phrases in required_phrases.items():
+        text = read_text(root / rel)
+        for phrase in phrases:
+            if phrase not in text:
+                errors.append(f"{rel} missing release gate phrase: {phrase}")
+    return errors
+
+
 def check_public_only(root: Path) -> list[str]:
     errors: list[str] = []
     if (root / "runs").exists():
@@ -111,6 +126,7 @@ def main() -> int:
     if not errors:
         errors.extend(check_skill_frontmatter(root))
         errors.extend(check_evals(root))
+        errors.extend(check_release_gate(root))
         errors.extend(check_public_only(root))
 
     if errors:
@@ -121,7 +137,7 @@ def main() -> int:
 
     print("READY_FOR_GITHUB_RELEASE")
     print(f"skill_dir={root}")
-    print("checks=required_files,frontmatter,evals,public_only")
+    print("checks=required_files,frontmatter,evals,release_gate,public_only")
     return 0
 
 

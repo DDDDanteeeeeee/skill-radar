@@ -29,8 +29,25 @@ This checklist defines the GitHub release boundary for Skill Radar.
 - README explains the problem in the first screen.
 - Demo uses mock data.
 - Evals use public/mock prompts.
+- Complexity contraction gate is complete after feature validation and before artifact build.
 - Preflight returns `READY_FOR_GITHUB_RELEASE`.
 - `.skill` artifact builds successfully if the active environment supports package generation.
+
+## Complexity Contraction Gate
+
+Run this gate after the feature/demo/eval behavior is stable and before building release artifacts.
+
+- Use `ponytail-review` on the current diff when Ponytail is installed.
+- Use `ponytail-audit` on the package directory before a public release candidate when the change is broad.
+- If Ponytail is not installed, manually apply the same review: cut unneeded abstractions, duplicate wrappers, unused config, speculative scaffolding, and replaceable dependencies.
+- Do not cut privacy controls, H0-H3 permission boundaries, evidence ledger fields, public demo safeguards, evals, preflight checks, security notes, or user-confirmed behavior.
+- Rerun validation after every accepted contraction.
+
+Record the result in the release notes or checklist as one of:
+
+- `ponytail-reviewed`
+- `manual-contraction-reviewed`
+- `blocked: <reason>`
 
 ## Check Command
 

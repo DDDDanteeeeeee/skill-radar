@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Added separate package-adoption and capability-distillation decisions.
+- Added `distill-selective` for repositories that should not be installed but contain reusable logic.
+- Added licensing and independent-implementation boundaries for distilled capabilities.
+- Added an evaluation case for extracting Skills from a non-Skill engineering repository.
+- Added a post-feature complexity contraction gate for release and packaging readiness.
+
 ## 0.1.0 - 2026-06-15
 
 First GitHub-ready release candidate.

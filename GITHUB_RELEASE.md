@@ -23,7 +23,7 @@ Demand-first recommender for Codex, Claude, and agent skill stacks. Classifies s
 - `mcp`
 - `llm-tools`
 
-## First Release
+## Released Baseline
 
 Release tag: `v0.1.0`
 
@@ -32,13 +32,17 @@ Artifacts:
 - `skill-radar.skill`
 - `skill-radar-github-source.zip`
 
+## Next Release
+
+The next version number has not been selected. It must include the capability-distillation update and the optional SkillSpector security gate, with fresh artifacts and validation evidence. Do not move the `v0.1.0` tag or reuse its artifacts.
+
 ## README Positioning
 
 Lead with:
 
 > Stop collecting random agent skills. Install the ones that fit your real work.
 
-Then show the six recommendation states and one short example.
+Then show the seven recommendation states, the optional security gate, and one short example.
 
 ## Growth Loop
 
@@ -62,6 +66,8 @@ Then show the six recommendation states and one short example.
 - [ ] README first screen explains the problem.
 - [ ] `SKILL.md` frontmatter says `name: skill-radar`.
 - [ ] Post-feature complexity contraction is complete: `ponytail-reviewed`, `manual-contraction-reviewed`, or `blocked: <reason>`.
+- [ ] SkillSpector adapter tests and safe/malicious fixture pilots pass.
+- [ ] The current Skill Radar source is scanned; every `review` finding is triaged, and raw scanner evidence is excluded from public artifacts.
 - [ ] `python scripts/preflight_check.py .` returns `READY_FOR_GITHUB_RELEASE`.
-- [ ] First release includes `.skill` and source zip artifacts.
+- [ ] Next release includes newly built `.skill` and source zip artifacts.
 - [ ] Issue template asks for candidate URL, installed overlap, desired workflow, and permission boundary.

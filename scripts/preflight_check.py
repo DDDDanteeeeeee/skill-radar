@@ -18,7 +18,10 @@ REQUIRED_FILES = [
     "references/privacy-permission-model.md",
     "references/market-refresh-2026-06-15.md",
     "references/packaging-preflight.md",
+    "references/security-scan-gate.md",
     "scripts/preflight_check.py",
+    "scripts/skillspector_adapter.py",
+    "tests/test_skillspector_adapter.py",
 ]
 
 FORBIDDEN_PATTERNS = [
@@ -58,7 +61,12 @@ def check_skill_frontmatter(root: Path) -> list[str]:
         errors.append("SKILL.md missing description")
     elif len(match.group(1).strip()) < 120:
         errors.append("SKILL.md description should be specific enough for triggering")
-    for required in ["History Review Protocol", "Recommendation States", "Evidence Ledger"]:
+    for required in [
+        "History Review Protocol",
+        "Recommendation States",
+        "Security Scan Gate",
+        "Evidence Ledger",
+    ]:
         if required not in text:
             errors.append(f"SKILL.md missing required phrase: {required}")
     return errors
@@ -95,6 +103,40 @@ def check_release_gate(root: Path) -> list[str]:
     return errors
 
 
+def check_security_gate(root: Path) -> list[str]:
+    errors: list[str] = []
+    required_phrases = {
+        "SKILL.md": ["allow", "review", "block", "unverified", "High or Critical"],
+        "README.md": ["Optional Security Gate", "skillspector_adapter.py"],
+        "references/security-scan-gate.md": [
+            "skill-radar-security-v1",
+            "execution_successful",
+            "AgentShield Boundary",
+        ],
+        "scripts/skillspector_adapter.py": [
+            "SCHEMA_VERSION",
+            "high_or_critical_finding",
+            "scanner_execution_failed",
+            "automatic_install_allowed",
+        ],
+        "tests/test_skillspector_adapter.py": [
+            "test_single_high_finding_blocks_even_when_aggregate_is_low",
+            "test_nonfatal_incomplete_scan_requires_review",
+            "test_missing_scanner_is_unverified",
+        ],
+        "examples/public-demo-pack.md": [
+            "Mock Security Evidence",
+            "High security finding blocks installation",
+        ],
+    }
+    for rel, phrases in required_phrases.items():
+        text = read_text(root / rel)
+        for phrase in phrases:
+            if phrase not in text:
+                errors.append(f"{rel} missing security gate phrase: {phrase}")
+    return errors
+
+
 def check_public_only(root: Path) -> list[str]:
     errors: list[str] = []
     if (root / "runs").exists():
@@ -127,6 +169,7 @@ def main() -> int:
         errors.extend(check_skill_frontmatter(root))
         errors.extend(check_evals(root))
         errors.extend(check_release_gate(root))
+        errors.extend(check_security_gate(root))
         errors.extend(check_public_only(root))
 
     if errors:
@@ -137,7 +180,7 @@ def main() -> int:
 
     print("READY_FOR_GITHUB_RELEASE")
     print(f"skill_dir={root}")
-    print("checks=required_files,frontmatter,evals,release_gate,public_only")
+    print("checks=required_files,frontmatter,evals,release_gate,security_gate,public_only")
     return 0
 
 

@@ -13,7 +13,10 @@ This checklist defines the GitHub release boundary for Skill Radar.
 - `references/privacy-permission-model.md`
 - `references/market-refresh-2026-06-15.md`
 - `references/packaging-preflight.md`
+- `references/security-scan-gate.md`
 - `scripts/preflight_check.py`
+- `scripts/skillspector_adapter.py`
+- `tests/test_skillspector_adapter.py`
 
 ## Public Package Rules
 
@@ -29,6 +32,9 @@ This checklist defines the GitHub release boundary for Skill Radar.
 - README explains the problem in the first screen.
 - Demo uses mock data.
 - Evals use public/mock prompts.
+- SkillSpector remains optional and is not vendored into the package.
+- Security adapter unit tests pass.
+- Safe, malicious, incomplete, and unavailable-scanner gate behavior has current evidence.
 - Complexity contraction gate is complete after feature validation and before artifact build.
 - Preflight returns `READY_FOR_GITHUB_RELEASE`.
 - `.skill` artifact builds successfully if the active environment supports package generation.
@@ -53,6 +59,7 @@ Record the result in the release notes or checklist as one of:
 
 ```bash
 python scripts/preflight_check.py .
+python -m unittest discover -s tests -v
 ```
 
 Expected:

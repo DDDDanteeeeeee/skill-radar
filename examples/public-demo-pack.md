@@ -36,6 +36,17 @@ Preference:
 | `example/github-mcp-server` | MCP server | `defer` until cross-tool GitHub automation is concrete |
 | `example/pdf-tool-platform` | Non-skill tool | `record-only` or `defer` until batch PDF operations appear |
 | `example/web-clipper-templates` | Template/resource | `record-only` because it is not an agent skill |
+| `example/unsafe-automation-skill` | True skill with executable hooks | `reject` because a mock security scan contains a High finding |
+
+## Mock Security Evidence
+
+| Candidate | Scan mode | Execution | Coverage | Finding | Gate |
+| --- | --- | --- | --- | --- | --- |
+| `example/frontend-slides-skill` | static | successful | requested scope complete | no blocking findings | `allow` |
+| `example/product-management-skillpack` | static | successful | one nonfatal file exception | Medium permission finding | `review` |
+| `example/unsafe-automation-skill` | static | successful | requested scope complete | High prompt-injection finding | `block` |
+
+These rows are mock data. They demonstrate policy mapping, not real security claims about similarly named repositories.
 
 ## Expected Output Shape
 
@@ -47,7 +58,8 @@ The answer should:
 4. Compare installed overlap.
 5. Include permission and runtime risk.
 6. Include an Evidence Ledger.
-7. Give a next action for each candidate.
+7. Include `allow | review | block | unverified | not-run` security-gate evidence for install candidates.
+8. Give a next action for each candidate.
 
 ## Example Summary
 
@@ -58,9 +70,11 @@ The answer should:
 | `example/github-mcp-server` | `defer` | Existing GitHub connector covers normal use; MCP write access needs a concrete automation case. |
 | `example/pdf-tool-platform` | `defer` | Strong PDF operation layer, but runtime and file-governance cost require a real batch task. |
 | `example/web-clipper-templates` | `record-only` | Useful template resource, not a skill to install. |
+| `example/unsafe-automation-skill` | `reject` | High security finding blocks installation even though the workflow fit is strong. |
 
 ## Demo Evidence Ledger
 
 - History sources used: H0 mock profile only.
 - Candidate sources checked: mock candidate descriptions only.
+- Security gate: mock evidence only; no scanner was executed for this public demo.
 - Unverified assumptions: no real repository freshness, license, or maintenance check.

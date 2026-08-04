@@ -22,6 +22,7 @@ Please avoid:
 Run:
 
 ```bash
+python -m unittest discover -s tests -v
 python scripts/preflight_check.py .
 ```
 

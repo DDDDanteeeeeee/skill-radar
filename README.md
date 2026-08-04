@@ -17,6 +17,7 @@ Skill Radar is a decision layer:
 - It distinguishes true skills from MCP servers, tools, templates, role packs, and workflow ideas.
 - It separates "install this package" from "extract this useful capability."
 - It explains permission, runtime, and data risk before installation.
+- It can consume SkillSpector evidence as a hard security gate instead of averaging security risk into a popularity or fit score.
 - It produces a record you can keep in a team or personal skill library.
 
 ## When To Use
@@ -111,6 +112,22 @@ Expected result:
 ```text
 READY_FOR_GITHUB_RELEASE
 ```
+
+## Optional Security Gate
+
+Skill Radar can use NVIDIA SkillSpector as an external security scanner before a third-party candidate is installed. SkillSpector is optional and is not bundled into this repository.
+
+Run static analysis without an LLM:
+
+```bash
+python scripts/skillspector_adapter.py ./candidate-skill \
+  --source-ref <commit-or-tag> \
+  --output security-evidence.json
+```
+
+The normalized gate is `allow`, `review`, `block`, or `unverified`. High/Critical findings block. Failed or materially uninspected scans are unverified. Nonfatal file-coverage gaps require review. In static mode, deliberately disabled LLM analyzers do not count as a file-coverage gap when the requested static scope has 100% coverage and no exceptions.
+
+See [security-scan-gate.md](references/security-scan-gate.md) for runtime setup, privacy boundaries, evidence fields, and exit codes.
 
 ## Market Position
 
